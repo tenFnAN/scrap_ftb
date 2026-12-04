@@ -82,15 +82,17 @@ scrap_pilka_ = function(.url, .liga_nr = '1', .if_all_season = F, .time_break = 
     score_half_b = www_ %>% html_nodes('.event__participant--away') %>% polite::html_attrs_dfr() %>% fselect(team_score_half_b = .text)
     score_half_a = if(nrow(score_half_a) != n_match ){data.frame('team_score_half_a' = '')}else{score_half_a}
     score_half_b = if(nrow(score_half_b) != n_match ){data.frame('team_score_half_b' = '')}else{score_half_b}
+    nro_ = nrow(www_ %>% html_nodes('.event__score--home') %>% polite::html_attrs_dfr() %>%  fselect(team_score_a = .text))
+    
     tb_ = bind_cols(
       www_ %>% html_nodes('.event__stageTime') %>% polite::html_attrs_dfr() %>%fselect(data = .text) %>% tidyr::separate(col = 'data', sep = ' ', into = c('data', 'godzina')),
-      www_ %>% html_nodes('.event__homeParticipant') %>% polite::html_attrs_dfr() %>% fselect(team_a = .text),
-      www_ %>% html_nodes('.event__awayParticipant') %>% polite::html_attrs_dfr() %>% fselect(team_b = .text),
+      www_ %>% html_nodes('.event__homeParticipant') %>% polite::html_attrs_dfr() %>% fselect(team_a = .text) %>% dplyr::slice(1:nro_),
+      www_ %>% html_nodes('.event__awayParticipant') %>% polite::html_attrs_dfr() %>% fselect(team_b = .text) %>% dplyr::slice(1:nro_),
       www_ %>% html_nodes('.event__score--home') %>% polite::html_attrs_dfr() %>%  fselect(team_score_a = .text),
       www_ %>% html_nodes('.event__score--away') %>% polite::html_attrs_dfr() %>%  fselect(team_score_b = .text),
       score_half_a,
       score_half_b,
-      www_ %>% html_nodes('.event__match') %>% polite::html_attrs_dfr() %>% fselect(link_kursy = id) %>% fmutate(link_kursy = substring(link_kursy, 5))
+      www_ %>% html_nodes('.event__match') %>% polite::html_attrs_dfr() %>% fselect(link_kursy = id) %>% fmutate(link_kursy = substring(link_kursy, 5)) %>% dplyr::slice(1:nro_)
     ) %>%
       fmutate( month = substring(data, 4,5), year = NA) %>%  
       fmutate(across(grep('score_(a|b)', names(.), value = T), parse_number )) %>%
