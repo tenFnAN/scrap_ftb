@@ -315,13 +315,13 @@ scrap_schedule = function(.url, .liga_nr, .attempt = 1L, .max_tries = 3L, ...){
     # www_ %>% html_element("h1")  
     #print('before tb')
     #print(nrow(tb_base))
-    
+    nro_ =  www_ %>% html_nodes('.event__stageTime') %>% polite::html_attrs_dfr() %>% fselect(data = .text) %>% tidyr::separate(col = 'data', sep = ' ', into = c('data', 'godzina')) %>% nrow
     tb_ = tryCatch(
       bind_cols(
         www_ %>% html_nodes('.event__stageTime') %>% polite::html_attrs_dfr() %>% fselect(data = .text) %>% tidyr::separate(col = 'data', sep = ' ', into = c('data', 'godzina')),
-        www_ %>% html_nodes('.event__homeParticipant') %>%polite::html_attrs_dfr() %>% fselect(team_a = .text),
-        www_ %>% html_nodes('.event__awayParticipant') %>%polite::html_attrs_dfr() %>% fselect(team_b = .text), 
-        www_ %>% html_nodes('.event__match') %>%polite::html_attrs_dfr() %>% fselect(link_kursy = id) %>% fmutate(link_kursy = substring(link_kursy, 5))
+        www_ %>% html_nodes('.event__homeParticipant') %>%polite::html_attrs_dfr() %>% fselect(team_a = .text) %>% dplyr::slice(1:nro_),
+        www_ %>% html_nodes('.event__awayParticipant') %>%polite::html_attrs_dfr() %>% fselect(team_b = .text) %>% dplyr::slice(1:nro_), 
+        www_ %>% html_nodes('.event__match') %>%polite::html_attrs_dfr() %>% fselect(link_kursy = id) %>% fmutate(link_kursy = substring(link_kursy, 5)) %>% dplyr::slice(1:nro_)
       ) %>%
         fmutate(month = substring(data, 4,5), year = NA), 
       error = function(e){ NA } )
@@ -335,7 +335,7 @@ scrap_schedule = function(.url, .liga_nr, .attempt = 1L, .max_tries = 3L, ...){
     #   ) %>%
     #     fmutate(month = substring(data, 4,5), year = NA) 
     # }
-    tb_[,'link_match'] = www_ %>% html_nodes("a.eventRowLink") %>% html_attr("href")
+    tb_[,'link_match'] = www_ %>% html_nodes("a.eventRowLink") %>% html_attr("href") %>% .[1:nro_]
     
     cat(paste0('|nrow tb_', nrow(tb_)), file = str_glue('log/log_ftb_schedule.txt'), append = T)
     ##
