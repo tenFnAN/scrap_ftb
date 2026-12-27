@@ -489,8 +489,6 @@ TAB_ds[,'n_nas']          = apply(TAB_ds, 1, function(x){ sum(is.na(x))})
 ## ----------------------------------------------------------
 # SAVE
 ## ----------------------------------------------------------
-
-saveRDS(TAB_ds, paste('data/ftb/stats_', as.Date(date_match), ".rds", sep = ''))
 arrow::write_parquet(TAB_ds, 'data/ftb/TAB_stats.parquet')
 
 
