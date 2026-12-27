@@ -20,6 +20,7 @@ Imports:
     RSelenium,
     matrixStats,
     ggplot2,
-    pbapply
+    pbapply,
+    Hmisc
 Remotes:
     dmi3kno/polite

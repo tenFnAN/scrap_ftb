@@ -1,6 +1,6 @@
 
 
-sapply(c('dplyr', 'tidyr', 'collapse', 'data.table', 'purrr', 'stringr', 'readr', 'matrixStats', 'ggplot2', 'zoo', 'parallel', 'pbapply'), library, character.only = TRUE)
+sapply(c('dplyr', 'tidyr', 'collapse', 'data.table', 'purrr', 'stringr', 'readr', 'matrixStats', 'ggplot2', 'zoo', 'parallel', 'pbapply', 'Hmisc'), library, character.only = TRUE)
 
 source('ftb_utils.R') 
 
