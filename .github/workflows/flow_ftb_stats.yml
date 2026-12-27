@@ -1,4 +1,4 @@
-name: scrap_ftb_schedule
+name: scrap_ftb_stats
 
 on:
   workflow_dispatch:
