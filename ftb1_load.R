@@ -92,31 +92,6 @@ TAB_cor = TAB_score %>%
   ) %>%
   round_numeric()
 
-TAB_propq = 
-  TAB_score %>% 
-  fsubset(liga != 'towarzyskie') %>%
-  group_by(team) %>% 
-  summarise(score_q_all = prop_q(score)) %>%
-  tidy_rownumber('team') %>%
-  fjoin(
-    TAB_score %>% 
-      fsubset(liga != 'towarzyskie') %>% 
-      group_by(team) %>% 
-      summarise(score_q_lasty = prop_q(score[data >= as.Date(date_match) - 365])) %>%
-      ungroup() %>%
-      tidy_rownumber('team') , on = c('team', 'id'), how = 'inner'
-  )   %>%
-  reshape2::melt(c('team', 'id')) %>%
-  fmutate(is_more = value >= 1.5)
-
-TAB_propq_position = 
-  group_by(TAB_propq, team, variable) %>% 
-  filter(is_more) %>%
-  slice_head(n = 1) %>% 
-  dplyr::select(team, propq = id) %>% ungroup() %>%
-  tidyr::spread(variable, propq) %>% 
-  fmutate(score_q_mom = score_q_all - score_q_lasty )
-
 TAB_last_match = 
   roworderv(TAB_score, 'data',decreasing = T) %>% 
   fsubset(team %in% teams) %>%
@@ -359,8 +334,6 @@ TAB_ds = TAB_match_list_today %>%
   fsubset(team_a %in% teams & team_b %in% teams ) %>%
   dplyr::left_join(TAB_cor        ,  by = c('team_a' = 'team' ) ) %>% 
   dplyr::left_join(TAB_cor        ,  by = c('team_b' = 'team' ),   suffix = c('_H', '_A') ) %>% 
-  dplyr::left_join(TAB_propq_position ,  by = c('team_a' = 'team' ) ) %>% 
-  dplyr::left_join(TAB_propq_position ,  by = c('team_b' = 'team' ),   suffix = c('_H', '_A') ) %>%
   
   dplyr::left_join(TAB_all_emas        ,  by = c('team_a' = 'team' ) ) %>% 
   dplyr::left_join(TAB_all_emas        ,  by = c('team_b' = 'team' ),   suffix = c('_H', '_A') ) %>%
@@ -490,8 +463,6 @@ TAB_ds = TAB_ds %>%
     opp_last4pw_mom  = round(opp_last2_min4_pw - opp_last2_min4_p,2),
     opp_last3pw_mom = round(opp_last2_min3_pw - opp_last2_min3_p,2),
     opp_last3p_mom  = round(opp_last_min3_p - opp_last2_min3_p,2),
-    score_q_mom_all = score_q_mom_H + score_q_mom_A,
-    score_q_sum_lasty = score_q_lasty_H + score_q_lasty_A,
     
     autocor_sum   = autocor_avg_H+autocor_avg_A,
     autocor_1_sum = round(autocor_1_H+autocor_1_A),
