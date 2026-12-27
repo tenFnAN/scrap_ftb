@@ -491,8 +491,12 @@ TAB_ds[,'n_nas']          = apply(TAB_ds, 1, function(x){ sum(is.na(x))})
 ## ----------------------------------------------------------
 arrow::write_parquet(TAB_ds, 'data/ftb/TAB_stats.parquet')
 
+library(googledrive)
 
+googledrive::drive_auth(path = Sys.getenv("GDRIVE_SA_JSON"))
 
+drive_update(file = as_id(Sys.getenv("GDRIVE_FILE_FTB_DSALL")), media = "data/ftb/TAB_historical.parquet")
+drive_update(file = as_id(Sys.getenv("GDRIVE_FILE_FTB_STATS")), media = "data/ftb/TAB_stats.parquet")
 
 
 

@@ -33,9 +33,13 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with: { needs: check }
 
-      - name: scrap schedule
+      - name: calcs stats
         run: Rscript ftb1_load.R
-
+        env:
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+          GDRIVE_FILE_FTB_DSALL: ${{ secrets.GDRIVE_FILE_FTB_DSALL }}
+          GDRIVE_FILE_FTB_STATS: ${{ secrets.GDRIVE_FILE_FTB_STATS }}
+          
       - name: Check disk and memory
         run: |
           df -h

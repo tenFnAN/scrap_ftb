@@ -26,6 +26,7 @@ Imports:
     RcppRoll,
     TTR,
     FNN,
-    tibble
+    tibble,
+    googledrive
 Remotes:
     dmi3kno/polite
