@@ -17,6 +17,9 @@ Imports:
     arrow,
     polite,
     rvest,
-    RSelenium
+    RSelenium,
+    matrixStats,
+    ggplot2,
+    pbapply
 Remotes:
     dmi3kno/polite
