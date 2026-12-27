@@ -21,6 +21,11 @@ Imports:
     matrixStats,
     ggplot2,
     pbapply,
-    Hmisc
+    parallel,
+    Hmisc,
+    RcppRoll,
+    TTR,
+    FNN,
+    tibble
 Remotes:
     dmi3kno/polite
